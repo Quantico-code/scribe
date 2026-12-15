@@ -83,5 +83,5 @@ actions.models=async()=>{
   if(list.length&&!list.includes($('#model').value))$('#model').value=list[0];
   $('#testResult').textContent=`${list.length} models found. Select a vision model.`;
 };
-actions.test=async()=>{const el=$('#testResult');el.textContent='Testing…';const r=await api('settings/test',readSettings());el.textContent=r.ok?'The model replied.':r.message;el.className=r.ok?'ok':'bad'};
+actions.test=async()=>{const el=$('#testResult');el.textContent='Testing…';const r=await api('settings/test',readSettings());el.textContent=r.message;el.className=r.ok?'ok':'bad'};
 actions.folder=()=>api('settings/folder',{});
