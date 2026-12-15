@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scribe</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<script defer src="/editor.js"></script>
+<script defer src="/session.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="logo row" href="#home"><img src="/mark.svg" width="36" height="36" alt="">Scribe</a>
+<nav class="row"></nav><div id="bar" class="row" aria-live="polite"></div>
+</div></header>
+<main class="wrap">
+<div id="error" role="alert"></div><div id="message" role="status"></div>
+<div id="page"></div>
+</main>
+<dialog><form id="form"><div id="fields"></div><div class="row end"><button type="button" id="cancel">Cancel</button><button class="primary" id="confirm">Continue</button></div></form></dialog>
+</body></html>
