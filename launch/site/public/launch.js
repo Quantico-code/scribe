@@ -23,6 +23,7 @@ const SCRIBE_LAUNCH = {
     }
   }
 
+  const hasListing = Boolean(SCRIBE_LAUNCH.productHuntUrl);
   const target = Date.parse(SCRIBE_LAUNCH.launchIso);
   const ids = ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs', 'lc-days', 'lc-hours', 'lc-mins', 'lc-secs'];
   const pad = n => String(n).padStart(2, '0');
@@ -50,12 +51,18 @@ const SCRIBE_LAUNCH = {
     setText('lc-secs', pad(secs));
     if (live) {
       document.body.classList.add('is-live');
-      setText('hc-label-text', 'Launch day on Product Hunt is here');
+      setText('hc-label-text', hasListing ? 'Launch day on Product Hunt is here' : 'Launch day on Product Hunt');
       setText('lc-status', 'Launch day · December 18, 2026');
       const lcLabel = document.querySelector('.lc-label');
-      if (lcLabel) lcLabel.textContent = 'Scribe is live on Product Hunt today';
+      if (lcLabel) {
+        lcLabel.textContent = hasListing
+          ? 'Scribe is live on Product Hunt today'
+          : 'Scribe launches on Product Hunt today';
+      }
       const launchBadge = document.querySelector('.launch-badge');
-      if (launchBadge) launchBadge.innerHTML = '<span class="ph-mark small-ph" aria-hidden="true">P</span> Live on Product Hunt · December 18, 2026';
+      if (launchBadge && hasListing) {
+        launchBadge.innerHTML = '<span class="ph-mark small-ph" aria-hidden="true">P</span> Live on Product Hunt · December 18, 2026';
+      }
     }
   }
 

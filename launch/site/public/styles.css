@@ -474,7 +474,7 @@ kbd{font-family:var(--mono);font-size:12px;font-weight:600;background:#1d2536;bo
   .launch-card{padding:30px 21px;border-radius:22px}
   .launch-btns{flex-direction:column;align-items:stretch}.launch-btns .button{width:100%;font-size:14px;padding:0 14px}
   .launch-count{padding:17px}.lc-units strong{font-size:24px}
-  .footer-inner{flex-direction:column;align-items:flex-start}.footer-links{flex-wrap:wrap;gap:16px 20px}.footer-brand span{display:none}
+  .footer-inner{flex-direction:column;align-items:flex-start}.footer-links{flex-wrap:wrap;gap:14px 20px}.footer-brand span{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

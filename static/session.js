@@ -32,6 +32,7 @@ window.addEventListener('focus',async()=>{
   }catch(e){error(e)}finally{focusPausing=false}
 });
 actions.finish=async()=>{await api('record/stop',{});await pollState()};
+actions.cancelAnnotate=async()=>{await api('annotate/cancel',{});await pollState()};
 function updateBar(s){
   const busy=s.mode!=='idle';$('header').classList.toggle('busy',busy);
   let html='<span class="badge"><i class="dot"></i>Idle</span>';
@@ -79,7 +80,7 @@ async function pollState(){
     if(s.mode==='recording'){
       if(view!=='recording'||$('#recordStatus')?.dataset.paused!==String(s.paused))show('recording',`<section class="panel center"><h2>${esc(s.name)}</h2><p id="recordStatus" data-paused="${s.paused}">${s.paused?'Paused. Hide private information before you resume.':'Recording clicks, typing and screenshots. Pause before you enter private information.'}</p><div class="row"><kbd>⇧ ⌘ P</kbd> Pause / resume <kbd>F9</kbd> Stop recording</div></section>`);
     }else if(s.mode==='annotating'){
-      if(view!=='annotating')show('annotating','<section class="panel center"><h2>Writing step descriptions…</h2><p>If AI is unavailable, you can edit the simple descriptions.</p></section>');
+      if(view!=='annotating')show('annotating',`<section class="panel center"><h2>Writing step descriptions…</h2><p>The recipe is saved. If AI is slow or unavailable, cancel now and edit simple descriptions. F9 also cancels.</p><div class="row">${btn('cancelAnnotate','Cancel AI descriptions','plain')}</div></section>`);
     }else if(s.mode==='running'||(activeRun&&activeRun===s.runId&&s.status)){
       activeRun=s.runId;renderRun(s);
     }else if(s.draft&&shownDraft!==s.draft){

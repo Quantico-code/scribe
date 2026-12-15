@@ -144,6 +144,31 @@ def start_hotkeys(toggle_record, toggle_pause, stop_run):
     return _listen(keyboard.Listener(on_press=press, on_release=release))
 
 
+def frontmost_app():
+    """Find the frontmost app from the window server, with NSWorkspace fallback."""
+    try:
+        import Quartz
+        from AppKit import NSWorkspace
+        windows = Quartz.CGWindowListCopyWindowInfo(
+            Quartz.kCGWindowListOptionOnScreenOnly | Quartz.kCGWindowListExcludeDesktopElements,
+            Quartz.kCGNullWindowID)
+        running = NSWorkspace.sharedWorkspace().runningApplications() or []
+        for window in windows:
+            if window.get(Quartz.kCGWindowLayer) != 0:
+                continue
+            pid = window.get(Quartz.kCGWindowOwnerPID)
+            for candidate in running:
+                if pid is not None and candidate.processIdentifier() == pid:
+                    return candidate
+    except Exception:
+        pass
+    try:
+        from AppKit import NSWorkspace
+        return NSWorkspace.sharedWorkspace().frontmostApplication()
+    except Exception:
+        return None
+
+
 def _dashboard_at(x, y):
     """Best effort: exclude clicks in a frontmost browser tab named Scribe."""
     if sys.platform != 'darwin':
@@ -226,11 +251,9 @@ class Recorder:
             self._running = True
             self._resume()
             if self._running:
-                if sys.platform == 'darwin':
-                    from AppKit import NSWorkspace
-                    front = NSWorkspace.sharedWorkspace().frontmostApplication()
-                    if front:
-                        self._recipe.appHint = str(front.localizedName() or '')
+                front = frontmost_app()
+                if front:
+                    self._recipe.appHint = str(front.localizedName() or '')
                 self._worker = Thread(target=self._capture, daemon=True)
                 self._worker.start()
 

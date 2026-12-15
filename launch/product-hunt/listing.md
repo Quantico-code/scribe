@@ -8,18 +8,18 @@ Everything below is ready to paste into Product Hunt. The listing itself must be
 |---|---|---|---|
 | Product name | `Scribe` | 40 | 6 |
 | Tagline | `Record a Mac task once. Replay it with new values.` | 60 | 50 |
-| Description | See below | 500 | 442 |
+| Description | See below | 500 | 495 |
 | Pricing | Free / Open source (optional AI provider costs are paid by the user) | — | — |
 | Launch tags (1–3) | `Productivity`, `Mac`, `Open Source` | 3 max | 3 |
 | Alternate tags | `Artificial Intelligence`, `Developer Tools`, `Task Automation` | — | — |
 | Category / role | Maker (Lucas Owen) | — | — |
-| Website | `[LAUNCH_SITE_URL]` (fill in after deploy) | — | — |
+| Website | `https://scribe-b21pjs-preview.freebuff.site` (update if you attach a custom domain) | — | — |
 | GitHub | `https://github.com/Quantico-code/scribe` | — | — |
 
-### Description (442 / 500 characters)
+### Description (495 / 500 characters)
 
 ```text
-Record a repetitive Mac task once. Scribe turns it into an editable recipe with plain-English steps, before/after screenshots, and variables you fill in on replay. Mask secrets. If a screen looks different, Scribe pauses with a side-by-side comparison before acting. Recipes and screenshots stay on your Mac. Use local Ollama, LM Studio, or your own OpenAI-compatible key; without AI, fallback steps still save. Free, open source, no account.
+Record a repetitive Mac task once. Scribe turns it into an editable recipe with plain-English steps, before/after screenshots, and variables you fill in on replay. Mask secrets. If a screen looks different, Scribe pauses with a side-by-side comparison before acting. Recipes and screenshots are stored on your Mac. Only step images you send to your AI leave it. Use local Ollama, LM Studio, or your own OpenAI-compatible key; without AI, fallback steps still save. Free, open source, no account.
 ```
 
 ## Media
@@ -37,7 +37,7 @@ Upload in this order.
 2. `gallery-02-editor.png` — **Steps you can read, change, and reuse.**
    Caption: *Edit AI-written descriptions, make variables, insert waits, and tweak any step.*
 3. `gallery-03-privacy.png` — **Your screen is yours.**
-   Caption: *Recipes and screenshots stay on your Mac. Only one step's images ever go to your chosen AI endpoint.*
+   Caption: *Saved on your Mac. Only one step's images go to your chosen AI endpoint.*
 4. `gallery-04-guard.png` — **If the screen changes, Scribe stops and asks.**
    Caption: *Compare expected and current screens before anything is clicked. Continue, Skip, or Stop.*
 
@@ -46,7 +46,7 @@ Upload in this order.
 
 ## First comment (maker comment)
 
-Paste as the first comment immediately after scheduling or when the listing goes live. Replace `[LAUNCH_SITE_URL]`.
+Paste as the first comment immediately after scheduling or when the listing goes live. Update the landing URL if you attach a custom domain.
 
 ```text
 Hi Product Hunt — I'm Lucas, the maker of Scribe.
@@ -55,7 +55,7 @@ Scribe started with a simple frustration: the Mac tasks I repeat every week are 
 
 Scribe takes a different route.
 
-You run the task once. Scribe records your clicks, typing, scrolls and shortcuts, and saves a before-and-after screenshot for each step. When you stop recording, your chosen vision model (local Ollama, LM Studio, or any OpenAI-compatible endpoint with your own key) writes a short, plain-English description for each step. If no AI is reachable, Scribe still saves editable fallback steps so you are never stuck.
+You run the task once. Scribe records your clicks, typing, scrolls and shortcuts, and saves a before-and-after screenshot for each step. When you stop recording, the recipe saves immediately with simple descriptions. Then your chosen vision model (local Ollama, LM Studio, or an HTTPS OpenAI-compatible endpoint with your own key) writes short, plain-English descriptions in the background; you can cancel and edit the simple ones right away. If no AI is reachable, Scribe still saves editable fallback steps so you are never stuck.
 
 Then you review the recipe like a checklist. Rename steps. Delete what you do not need. Insert waits. Turn values that change — a file name, an amount, an email address — into variables. Mark a variable secret and it uses a password field, stays in memory, and shows as *** in run history.
 
@@ -65,13 +65,13 @@ A few things I cared about while building it:
 
 - Local-first by default. Recipes, screenshots, settings and the last 50 runs live in ~/Library/Application Support/Scribe/ (or SCRIBE_HOME). No account, no sync, no background service, no autostart.
 - Real pause. Shift+Command+P closes the input listeners and stops taking screenshots. Bringing the Scribe tab to the front mid-recording also pauses recording automatically.
-- Privacy around AI. Only one step goes to your endpoint at a time: the before image, the after image and the raw action. Nothing else.
+- Privacy around AI. Only one step goes to your endpoint at a time: the before image, the after image and the raw action. Nothing else. Non-local endpoints must use HTTPS.
 - Honest limits. Scribe is a local macOS tool for the main display. It needs Python 3.11+ and Accessibility + Screen Recording permissions. It is free and open source.
 
 It is early, and I would love blunt feedback: which Mac task would you try first, and what would make you trust a replay enough to leave it running? I will be around all day to answer questions.
 
 Code and setup: https://github.com/Quantico-code/scribe
-Launch page: [LAUNCH_SITE_URL]
+Launch page: https://scribe-b21pjs-preview.freebuff.site
 ```
 
 ## Scheduling facts (December 18, 2026)

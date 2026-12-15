@@ -34,6 +34,7 @@ player = None
 stop_flag = Event()
 hotkeys = None
 hidden_browser = None
+annotate_job = None
 toggle_lock = Lock()
 BROWSER_BUNDLES = {
     'com.apple.Safari', 'com.apple.SafariTechnologyPreview', 'com.google.Chrome',
@@ -89,31 +90,6 @@ def is_browser(app):
     return bundle in BROWSER_BUNDLES or name in BROWSER_NAMES
 
 
-def _frontmost_app():
-    """Find the frontmost app from the window server, with NSWorkspace fallback."""
-    try:
-        import Quartz
-        from AppKit import NSWorkspace
-        windows = Quartz.CGWindowListCopyWindowInfo(
-            Quartz.kCGWindowListOptionOnScreenOnly | Quartz.kCGWindowListExcludeDesktopElements,
-            Quartz.kCGNullWindowID)
-        running = NSWorkspace.sharedWorkspace().runningApplications() or []
-        for window in windows:
-            if window.get(Quartz.kCGWindowLayer) != 0:
-                continue
-            pid = window.get(Quartz.kCGWindowOwnerPID)
-            for candidate in running:
-                if pid is not None and candidate.processIdentifier() == pid:
-                    return candidate
-    except Exception:
-        pass
-    try:
-        from AppKit import NSWorkspace
-        return NSWorkspace.sharedWorkspace().frontmostApplication()
-    except Exception:
-        return None
-
-
 def _hide_message(name, visible):
     command = 'true' if visible else 'false'
     escaped = str(name).replace('\\', '\\\\').replace('"', '\\"')
@@ -126,7 +102,7 @@ def yield_focus():
     if sys.platform != 'darwin':
         return False
     try:
-        front = _frontmost_app()
+        front = capture.frontmost_app()
         if not is_browser(front):
             return False
         bundle = front.bundleIdentifier()
@@ -341,9 +317,12 @@ class Target(BaseModel):
     recipeId: str
 
 
-def annotate_recipe(r):
+def annotate_recipe(r, cancel=None, deadline=None):
     comments, variables, changes = ai.annotate_steps(
-        r.name, r.appHint, r.steps, store.settings().model_dump(), recipe_id=r.id)
+        r.name, r.appHint, r.steps, store.settings().model_dump(), recipe_id=r.id,
+        cancel=cancel, deadline=deadline)
+    if cancel is not None and cancel.is_set():
+        raise ai.Cancelled()
     used = {v.name for v in r.variables}
     for v in variables:
         old = v.name
@@ -365,6 +344,47 @@ def annotate_recipe(r):
     return dict(r.model_dump(), ai=not comments.failed, message=message)
 
 
+def _annotation_worker(job):
+    global annotate_job
+    recipe_id = job['recipe_id']
+    cancel = job['cancel']
+    result, error = None, ''
+    try:
+        recipe = store.load_recipe(recipe_id)
+        result = annotate_recipe(recipe, cancel=cancel, deadline=time.monotonic() + 30)
+    except ai.Cancelled:
+        return
+    except Exception:
+        error = 'AI could not describe every step. Scribe saved simple descriptions instead.'
+    with lock:
+        if cancel.is_set() or annotate_job is not job:
+            return
+        annotate_job = None
+        state.update(mode='idle', draft=recipe_id, error='',
+                     message=error or (result['message'] if result else ''))
+
+
+def start_annotation(recipe_id):
+    global annotate_job
+    cancel = Event()
+    job = {'recipe_id': recipe_id, 'cancel': cancel}
+    annotate_job = job
+    job['thread'] = Thread(target=_annotation_worker, args=(job,), daemon=True)
+    job['thread'].start()
+
+
+@app.post('/api/annotate/cancel')
+def cancel_annotation():
+    global annotate_job
+    with lock:
+        if state['mode'] != 'annotating' or annotate_job is None:
+            raise ValueError('No AI descriptions are running.')
+        job, annotate_job = annotate_job, None
+        job['cancel'].set()
+        state.update(mode='idle', draft=job['recipe_id'], message='', mismatch=None)
+        return {'ok': True, 'draft': job['recipe_id']}
+
+
 @app.post('/api/annotate')
 def annotate(body: Target):
     with lock:
@@ -372,7 +392,7 @@ def annotate(body: Target):
         r = store.load_recipe(body.recipeId)
         state.update(mode='annotating', name=r.name)
     try:
-        return annotate_recipe(r)
+        return annotate_recipe(r, deadline=time.monotonic() + 30)
     finally:
         with lock:
             state.update(mode='idle')
@@ -446,6 +466,8 @@ def stop_record():
         if state['mode'] != 'recording':
             raise ValueError('Start a recording first.')
         state.update(mode='annotating')
+    draft = None
+    saved = False
     result = None
     try:
         draft = recorder.stop()
@@ -453,12 +475,17 @@ def stop_record():
         for step in draft.steps:
             step.description = ai.fallback(step.action)
         store.save_recipe(draft)
-        result = annotate_recipe(draft)
+        saved = True
+        result = dict(draft.model_dump(), ai=False, message='')
         return result
     finally:
         with lock:
-            state.update(mode='idle', draft=result['id'] if result else None,
-                         message=result['message'] if result else '', error=recorder.error)
+            if saved and draft.steps:
+                state.update(draft=None, name=draft.name, message='', error=recorder.error)
+                start_annotation(draft.id)
+            else:
+                state.update(mode='idle', draft=draft.id if saved else None,
+                             message='', error=recorder.error)
 
 
 class Run(Target):
@@ -588,6 +615,8 @@ def toggle_record():
     try:
         if state['mode'] == 'recording':
             stop_record()
+        elif state['mode'] == 'annotating' and annotate_job is not None:
+            cancel_annotation()
         elif state['mode'] == 'idle':
             start(Start(name=datetime.now().strftime('Task %b %d, %H:%M'), focus=True))
     except HTTPException as exc:

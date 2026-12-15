@@ -7,7 +7,7 @@ Launch goes live at **08:01 UTC (12:01 AM PT)**.
 - [ ] Landing site deployed and opens on a public URL without console errors.
 - [ ] GitHub repo `https://github.com/Quantico-code/scribe` is public and the README renders cleanly.
 - [ ] README and landing page links agree.
-- [ ] Replace `[LAUNCH_SITE_URL]` in your saved first comment and social posts.
+- [ ] Confirm the landing URL `https://scribe-b21pjs-preview.freebuff.site` in the first comment and social posts (update it if you attach a custom domain).
 - [ ] Product Hunt listing scheduled for **December 18, 2026, 12:01 AM PT** from your verified personal account.
 - [ ] Logo (240×240), four gallery images (1270×760), and OG image (1200×630) uploaded.
 - [ ] Name, tagline, description, pricing, tags, and Maker role checked.

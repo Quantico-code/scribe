@@ -125,7 +125,7 @@ def test_fallback_and_settings(monkeypatch):
     path.parent.mkdir(parents=True)
     path.write_bytes(image())
     path.with_name('a_after.jpg').write_bytes(image(True))
-    def offline(*args):
+    def offline(*args, **kwargs):
         raise ai.AIError('Offline.')
     monkeypatch.setattr(ai, 'chat', offline)
     assert app.annotate_recipe(r)['ai'] is False
@@ -246,6 +246,64 @@ def test_ascii_typing_sends_every_character(monkeypatch):
     assert replay._split_combo('cmd+shift+p') == (['cmd', 'shift'], 'p')
     assert replay._split_combo('cmd++') == (['cmd'], '+')
     assert replay._split_combo('f9') == ([], 'f9')
+
+
+def test_non_local_http_ai_endpoint_is_rejected():
+    with pytest.raises(ai.AIError, match='HTTPS'):
+        ai.chat({'baseUrl': 'http://example.com/v1', 'model': 'vision'}, [])
+
+
+def test_stop_is_prompt_and_slow_ai_can_be_cancelled(monkeypatch):
+    release = Event()
+    started = Event()
+
+    def slow_chat(*args, **kwargs):
+        started.set()
+        release.wait(2)
+        return '{"description":"AI description"}'
+
+    monkeypatch.setattr(ai, 'chat', slow_chat)
+    r = Recipe(name='Slow AI', steps=[Step(action={'type': 'type', 'text': 'alpha'})])
+    step = r.steps[0]
+    step.before = step.after = 'a.jpg'
+    path = store.shot_path(r.id, 'a.jpg')
+    path.parent.mkdir(parents=True)
+    path.write_bytes(image())
+
+    class FakeRecorder:
+        error = ''
+        paused = False
+
+        def stop(self):
+            return r
+
+    old_state = dict(app.state)
+    old_job = app.annotate_job
+    monkeypatch.setattr(app, 'recorder', FakeRecorder())
+    monkeypatch.setattr(app, 'restore_dashboard', lambda: None)
+    try:
+        app.state.clear()
+        app.state.update(mode='recording', error='', draft=None, message='', log=[], mismatch=None)
+        started_at = time.monotonic()
+        result = app.stop_record()
+        assert time.monotonic() - started_at < .5
+        assert result['id'] == r.id
+        assert started.wait(1)
+        thread = app.annotate_job['thread']
+        assert app.state['mode'] == 'annotating'
+        assert store.load_recipe(r.id).steps[0].description == 'Type text'
+        assert app.cancel_annotation()['ok'] is True
+        assert app.state['mode'] == 'idle' and app.state['draft'] == r.id
+        release.set()
+        thread.join(1)
+        assert not thread.is_alive()
+        assert app.state['mode'] == 'idle'
+        assert store.load_recipe(r.id).steps[0].description == 'Type text'
+    finally:
+        release.set()
+        app.state.clear()
+        app.state.update(old_state)
+        app.annotate_job = old_job
 
 
 def test_paused_pending_step_never_uses_paused_frame():

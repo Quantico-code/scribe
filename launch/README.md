@@ -25,7 +25,7 @@ const SCRIBE_LAUNCH = {
 };
 ```
 
-While `productHuntUrl` is empty, the launch badges scroll to the launch section and the extra Product Hunt button stays hidden. Once you paste the scheduled listing URL and redeploy, the badges and button open the listing.
+While `productHuntUrl` is empty, the launch badges scroll to the launch section and the extra Product Hunt button stays hidden. After the countdown ends with no listing URL, the page shows launch-day text but does not claim Scribe is live. Once you paste the scheduled listing URL and redeploy, the badges and button open the listing and the live state activates.
 
 ### Redeploy the site
 
@@ -46,20 +46,20 @@ Everything Product Hunt needs is in [`product-hunt/`](product-hunt/):
 | [`product-hunt/listing.md`](product-hunt/listing.md) | Exact name, tagline, description, tags, pricing, media order, first comment, scheduling facts, and submit steps |
 | [`product-hunt/launch-checklist.md`](product-hunt/launch-checklist.md) | Checklist for December 15–18 and launch day |
 | [`product-hunt/social-copy.md`](product-hunt/social-copy.md) | X post and thread, LinkedIn post, DM copy, Show HN draft |
-| `product-hunt/logo-240.png` | 240×240 profile/listing logo (in the workspace and on the live site) |
-| `product-hunt/gallery-01-hero.png` | Gallery 1 — hero and product mockup, 1270×760 (in the workspace) |
-| `product-hunt/gallery-02-editor.png` | Gallery 2 — editable recipe steps, 1270×760 (in the workspace) |
-| `product-hunt/gallery-03-privacy.png` | Gallery 3 — privacy and data flow, 1270×760 (in the workspace) |
-| `product-hunt/gallery-04-guard.png` | Gallery 4 — screen guard and reliable stop, 1270×760 (in the workspace) |
+| `product-hunt/logo-240.png` | 240×240 profile/listing logo (in the repo, workspace, and on the live site) |
+| `product-hunt/gallery-01-hero.png` | Gallery 1 — hero and product mockup, 1270×760 (in the repo and workspace; upload to Product Hunt) |
+| `product-hunt/gallery-02-editor.png` | Gallery 2 — editable recipe steps, 1270×760 (in the repo and workspace; upload to Product Hunt) |
+| `product-hunt/gallery-03-privacy.png` | Gallery 3 — privacy and data flow, 1270×760 (in the repo and workspace; upload to Product Hunt) |
+| `product-hunt/gallery-04-guard.png` | Gallery 4 — screen guard and reliable stop, 1270×760 (in the repo and workspace; upload to Product Hunt) |
 | `product-hunt/og-1200x630.png` | Open Graph / social share card; deployed as https://scribe-b21pjs-preview.freebuff.site/assets/og.png |
 
-Binary media (PNG files) and the local artboard source stay in the workspace and are not stored in Git; the same images are live with the landing page and share card.
+The PNG media in `product-hunt/` are stored in this repo. The landing site serves the logo and share card (`/assets/logo-240.png`, `/assets/og.png`), but not the gallery PNGs; upload those from `product-hunt/` to Product Hunt. The local artboard source (`launch/gallery/`) stays in the workspace only.
 
 ### Character limits checked
 
 - Name: `Scribe` — 6 / 40
 - Tagline: `Record a Mac task once. Replay it with new values.` — 50 / 60
-- Description: 442 / 500
+- Description: 495 / 500
 - Launch tags: 3 (limit is 1–3)
 - First comment: under 5,000 characters
 
