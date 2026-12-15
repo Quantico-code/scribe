@@ -230,6 +230,24 @@ def test_cross_origin_request_is_rejected():
     assert request('GET', '/api/settings', headers={'Sec-Fetch-Site': 'cross-site'}).status_code == 403
 
 
+def test_ascii_typing_sends_every_character(monkeypatch):
+    typed = []
+    monkeypatch.setattr(replay, '_tap_ascii', lambda char, flag: typed.append(char) or True)
+    flag = Event()
+    replay._act({'type': 'type', 'text': 'beta'}, {}, flag)
+    assert ''.join(typed) == 'beta'
+    typed.clear()
+    replay._act({'type': 'type', 'text': '{{word}}'}, {'word': 'alpha'}, Event())
+    assert ''.join(typed) == 'alpha'
+    typed.clear()
+    flag.set()
+    replay._act({'type': 'type', 'text': 'beta'}, {}, flag)
+    assert typed == []
+    assert replay._split_combo('cmd+shift+p') == (['cmd', 'shift'], 'p')
+    assert replay._split_combo('cmd++') == (['cmd'], '+')
+    assert replay._split_combo('f9') == ([], 'f9')
+
+
 def test_paused_pending_step_never_uses_paused_frame():
     clean, private = image(), image(True)
     rec = capture.Recorder()

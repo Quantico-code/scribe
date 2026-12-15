@@ -89,75 +89,123 @@ def is_browser(app):
     return bundle in BROWSER_BUNDLES or name in BROWSER_NAMES
 
 
+def _frontmost_app():
+    """Find the frontmost app from the window server, with NSWorkspace fallback."""
+    try:
+        import Quartz
+        from AppKit import NSWorkspace
+        windows = Quartz.CGWindowListCopyWindowInfo(
+            Quartz.kCGWindowListOptionOnScreenOnly | Quartz.kCGWindowListExcludeDesktopElements,
+            Quartz.kCGNullWindowID)
+        running = NSWorkspace.sharedWorkspace().runningApplications() or []
+        for window in windows:
+            if window.get(Quartz.kCGWindowLayer) != 0:
+                continue
+            pid = window.get(Quartz.kCGWindowOwnerPID)
+            for candidate in running:
+                if pid is not None and candidate.processIdentifier() == pid:
+                    return candidate
+    except Exception:
+        pass
+    try:
+        from AppKit import NSWorkspace
+        return NSWorkspace.sharedWorkspace().frontmostApplication()
+    except Exception:
+        return None
+
+
+def _hide_message(name, visible):
+    command = 'true' if visible else 'false'
+    escaped = str(name).replace('\\', '\\\\').replace('"', '\\"')
+    return (f'tell application "System Events" to set visible of process '
+            f'"{escaped}" to {command}')
+
+
 def yield_focus():
     global hidden_browser
     if sys.platform != 'darwin':
         return False
     try:
-        from AppKit import NSWorkspace
-        front = NSWorkspace.sharedWorkspace().frontmostApplication()
+        front = _frontmost_app()
         if not is_browser(front):
             return False
         bundle = front.bundleIdentifier()
         pid = front.processIdentifier()
         if not bundle:
             return False
+        name = str(front.localizedName() or '')
         hidden = False
-        # Send the standard Hide shortcut to the frontmost browser. It needs
-        # Accessibility, not Automation permission for each browser.
+        # NSRunningApplication.hide() is native. Its return value can be False
+        # on current macOS even when the app does hide, so check isHidden().
         try:
-            import Quartz
-
-            def key(code, down, flags=0):
-                event = Quartz.CGEventCreateKeyboardEvent(None, code, down)
-                if flags:
-                    Quartz.CGEventSetFlags(event, flags)
-                Quartz.CGEventPost(Quartz.kCGHIDEventTap, event)
-
-            command = Quartz.kCGEventFlagMaskCommand
-            try:
-                key(55, True, command)
-                time.sleep(.04)
-                key(4, True, command)
-                time.sleep(.04)
-                key(4, False, command)
-                time.sleep(.04)
-            finally:
-                key(55, False, 0)
+            if not front.isHidden():
+                front.hide()
             for _ in range(8):
-                time.sleep(.1)
                 if front.isHidden():
                     hidden = True
                     break
+                time.sleep(.05)
         except Exception:
             pass
         if not hidden:
+            # Fallback: send the standard Hide shortcut with explicit flags.
             try:
-                if front.hide():
-                    for _ in range(6):
-                        time.sleep(.1)
-                        if front.isHidden():
-                            hidden = True
-                            break
+                import Quartz
+
+                def key(code, down, flags=0):
+                    event = Quartz.CGEventCreateKeyboardEvent(None, code, down)
+                    Quartz.CGEventSetFlags(event, flags)
+                    Quartz.CGEventPost(Quartz.kCGHIDEventTap, event)
+
+                command = Quartz.kCGEventFlagMaskCommand
+                try:
+                    key(55, True, command)
+                    time.sleep(.04)
+                    key(4, True, command)
+                    time.sleep(.04)
+                    key(4, False, command)
+                    time.sleep(.04)
+                finally:
+                    key(55, False, 0)
+                for _ in range(8):
+                    time.sleep(.05)
+                    if front.isHidden():
+                        hidden = True
+                        break
             except Exception:
                 pass
         if not hidden:
-            # Fallback for environments where synthetic shortcuts are blocked.
-            name = (front.localizedName() or '').replace('\\', '\\\\').replace('"', '\\"')
+            # Last fallback when native calls and synthetic keys are blocked.
             try:
                 result = subprocess.run([
-                    '/usr/bin/osascript', '-e', 'delay 0.4', '-e',
-                    f'tell application "System Events" to set visible of process "{name}" to false',
+                    '/usr/bin/osascript', '-e', _hide_message(name, False),
                 ], timeout=3, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 hidden = result.returncode == 0 and bool(front.isHidden())
             except (OSError, subprocess.SubprocessError):
                 hidden = False
         if hidden:
-            hidden_browser = bundle
+            hidden_browser = (bundle, int(pid), name)
             return True
     except Exception:
         pass
     return False
+
+
+def _running_app(bundle, pid=None):
+    from AppKit import NSRunningApplication, NSWorkspace
+    for _ in range(4):
+        apps = list(NSRunningApplication.runningApplicationsWithBundleIdentifier_(bundle) or [])
+        if not apps:
+            apps = [a for a in (NSWorkspace.sharedWorkspace().runningApplications() or [])
+                    if a.bundleIdentifier() == bundle]
+        if apps:
+            if pid is not None:
+                for candidate in apps:
+                    if candidate.processIdentifier() == pid:
+                        return candidate
+            return apps[0]
+        time.sleep(.08)
+    return None
 
 
 def restore_dashboard():
@@ -165,13 +213,65 @@ def restore_dashboard():
     if hidden_browser is None or sys.platform != 'darwin':
         hidden_browser = None
         return
-    bundle, hidden_browser = hidden_browser, None
-    # NSRunningApplication.unhide() is refused on recent macOS releases.
-    # LaunchServices reopens the running browser and brings its window back.
+    target, hidden_browser = hidden_browser, None
     try:
-        subprocess.run(['/usr/bin/open', '-b', bundle], check=False, timeout=3,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except (OSError, subprocess.SubprocessError):
+        bundle, pid, name = target
+    except (TypeError, ValueError):
+        bundle, pid, name = target, None, ''
+    app = None
+    try:
+        app = _running_app(bundle, pid)
+        if app is not None:
+            # unhide() can return False on current macOS and still work.
+            if app.isHidden():
+                try:
+                    app.unhide()
+                except Exception:
+                    pass
+                for _ in range(12):
+                    if not app.isHidden():
+                        break
+                    time.sleep(.04)
+            # 3 = activate all windows + ignore other apps.
+            try:
+                app.activateWithOptions_(3)
+            except Exception:
+                pass
+            for _ in range(12):
+                if app.isActive() and not app.isHidden():
+                    break
+                time.sleep(.04)
+        if app is None or app.isHidden() or not app.isActive():
+            escaped = str(name).replace('\\', '\\\\').replace('"', '\\"')
+            try:
+                if app is None or app.isHidden():
+                    subprocess.run(['/usr/bin/osascript', '-e', _hide_message(name, True)],
+                                   timeout=3, check=False,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if app is None or not app.isActive():
+                    subprocess.run([
+                        '/usr/bin/osascript', '-e',
+                        f'tell application "System Events" to set frontmost of process "{escaped}" to true',
+                    ], timeout=3, check=False,
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            except (OSError, subprocess.SubprocessError):
+                pass
+            refreshed = _running_app(bundle, pid)
+            if refreshed is not None:
+                app = refreshed
+        if app is None or app.isHidden() or not app.isActive():
+            # LaunchServices fallback. This can be slow, so poll briefly.
+            try:
+                subprocess.run(['/usr/bin/open', '-b', bundle], check=False, timeout=3,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            except (OSError, subprocess.SubprocessError):
+                pass
+            for _ in range(12):
+                time.sleep(.05)
+                refreshed = _running_app(bundle, pid)
+                if refreshed is not None and not refreshed.isHidden() and refreshed.isActive():
+                    break
+    except Exception:
         pass
 
 

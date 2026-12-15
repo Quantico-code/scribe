@@ -2,6 +2,7 @@
 
 import re
 import subprocess
+import sys
 import threading
 import time
 from datetime import datetime, timezone
@@ -34,7 +35,89 @@ def _wait(seconds, stop_flag):
         stop_flag.wait(min(remaining, 0.1))
 
 
+_MODIFIERS = {
+    'cmd': ('command', 0x100000, 55),
+    'command': ('command', 0x100000, 55),
+    'ctrl': ('ctrl', 0x40000, 59),
+    'control': ('ctrl', 0x40000, 59),
+    'alt': ('alt', 0x80000, 58),
+    'option': ('alt', 0x80000, 58),
+    'shift': ('shift', 0x20000, 56),
+}
+_KEY_ALIASES = {'return': 'enter', 'escape': 'esc', 'del': 'delete'}
+
+
+def _split_combo(combo):
+    parts = combo.split('+')
+    modifiers = []
+    index = 0
+    while index < len(parts) - 1 and parts[index].lower() in _MODIFIERS:
+        modifiers.append(parts[index].lower())
+        index += 1
+    return modifiers, '+'.join(parts[index:])
+
+
+def _mac_chord(modifiers, key, stop_flag):
+    """Send one chord with explicit flags, so stale modifiers cannot leak in."""
+    if stop_flag.is_set():
+        return
+    import Quartz
+    import pyautogui
+
+    mapping = pyautogui.platformModule.keyboardMapping
+    name = _KEY_ALIASES.get(key.lower(), key.lower()) if len(key) > 1 else key
+    if len(name) == 1:
+        keycode = mapping.get(name)
+        if keycode is None:
+            keycode = mapping.get(name.lower())
+        needs_shift = pyautogui.isShiftCharacter(name)
+    else:
+        keycode = mapping.get(name)
+        needs_shift = False
+    if keycode is None:
+        raise RuntimeError('Key not implemented.')
+
+    held = []
+    seen = set()
+    for raw in modifiers:
+        modifier, mask, fallback = _MODIFIERS[raw.lower()]
+        if modifier in seen:
+            continue
+        seen.add(modifier)
+        held.append((mapping.get(modifier, fallback), mask))
+    if needs_shift and 'shift' not in seen:
+        held.append((mapping.get('shift', 56), 0x20000))
+
+    def post(code, down, flags):
+        event = Quartz.CGEventCreateKeyboardEvent(None, code, down)
+        Quartz.CGEventSetFlags(event, flags)
+        Quartz.CGEventPost(Quartz.kCGHIDEventTap, event)
+
+    flags = 0
+    pressed = []
+    try:
+        for code, mask in held:
+            flags |= mask
+            post(code, True, flags)
+            pressed.append((code, mask))
+            time.sleep(0.025)
+        post(keycode, True, flags)
+        time.sleep(0.03)
+        post(keycode, False, flags)
+        time.sleep(0.02)
+    finally:
+        for code, mask in reversed(pressed):
+            flags &= ~mask
+            post(code, False, flags)
+            time.sleep(0.015)
+
+
 def _press(combo, stop_flag):
+    if sys.platform == 'darwin':
+        modifiers, key = _split_combo(combo)
+        _mac_chord(modifiers, key, stop_flag)
+        return
+
     import pyautogui as gui
 
     *modifiers, key = combo.split('+')
@@ -75,34 +158,56 @@ def _copy_text(text, stop_flag):
     return not stop_flag.is_set()
 
 
+def _tap_ascii(char, stop_flag):
+    if sys.platform == 'darwin':
+        import pyautogui
+
+        modifiers = ['shift'] if pyautogui.isShiftCharacter(char) else []
+        _mac_chord(modifiers, char, stop_flag)
+        return True
+    import pyautogui as gui
+
+    gui.write(char, _pause=False)
+    return True
+
+
+def _type_text(text, stop_flag):
+    if text.isascii():
+        for char in text:
+            if stop_flag.is_set():
+                return
+            _tap_ascii(char, stop_flag)
+            # Let the target app process each key before the next one.
+            if stop_flag.wait(0.025):
+                return
+    else:
+        # Pass text on stdin, never in a process argument or a log.
+        if _copy_text(text, stop_flag):
+            _press('cmd+v', stop_flag)
+
+
 def _act(action, values, stop_flag):
     kind = action['type']
     if kind == 'wait':
         _wait(action['ms'] / 1000, stop_flag)
         return
 
-    import pyautogui as gui
-
     if stop_flag.is_set():
         return
+    if kind == 'type':
+        _type_text(substitute(action['text'], values), stop_flag)
+        return
+    if kind == 'press':
+        _press(action['key'], stop_flag)
+        return
+
+    import pyautogui as gui
+
     if kind in ('click', 'rightClick', 'doubleClick'):
         x, y = action['x'], action['y']
         gui.moveTo(x, y, _pause=False)
         if not stop_flag.wait(0.35):
             getattr(gui, kind)(x, y, _pause=False)
-    elif kind == 'type':
-        text = substitute(action['text'], values)
-        if text.isascii():
-            for char in text:
-                if stop_flag.is_set():
-                    return
-                gui.write(char, _pause=False)
-        else:
-            # Pass text on stdin, never in a process argument or a log.
-            if _copy_text(text, stop_flag):
-                _press('cmd+v', stop_flag)
-    elif kind == 'press':
-        _press(action['key'], stop_flag)
     elif kind == 'scroll':
         gui.scroll(action['clicks'], _pause=False)
     else:
