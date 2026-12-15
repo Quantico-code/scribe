@@ -28,7 +28,16 @@ class Comments(dict[str, str]):
         self.failed = 0
 
 
-def _request(settings, endpoint, payload=None, timeout=90):
+def _deadline_timeout(deadline, timeout):
+    if deadline is None:
+        return timeout
+    remaining = deadline - monotonic()
+    if remaining <= 0.05:
+        raise AIError('The AI server did not respond in time.')
+    return max(0.05, min(timeout, remaining))
+
+
+def _request(settings, endpoint, payload=None, timeout=90, deadline=None):
     base = (settings.get('baseUrl') or '').strip().rstrip('/')
     try:
         url = httpx.URL(base)
@@ -45,14 +54,17 @@ def _request(settings, endpoint, payload=None, timeout=90):
         with httpx.Client(timeout=timeout, trust_env=False, follow_redirects=False,
                           headers=headers) as client:
             if payload is None:
-                response = client.get(f'{base}/{endpoint}')
+                response = client.get(f'{base}/{endpoint}',
+                                      timeout=_deadline_timeout(deadline, timeout))
             else:
-                response = client.post(f'{base}/{endpoint}', json=payload)
+                response = client.post(f'{base}/{endpoint}', json=payload,
+                                       timeout=_deadline_timeout(deadline, timeout))
                 if ('response_format' in payload and response.status_code in (400, 422, 501)
                         and re.search(r'response[ _-]?format|json[ _-]?(object|mode)',
                                       response.text, re.I)):
                     payload.pop('response_format')
-                    response = client.post(f'{base}/{endpoint}', json=payload)
+                    response = client.post(f'{base}/{endpoint}', json=payload,
+                                           timeout=_deadline_timeout(deadline, timeout))
         if not response.is_success:
             raise AIError(f'The AI server returned HTTP {response.status_code}; check the URL, model and API key.')
         return response.json()
@@ -62,14 +74,14 @@ def _request(settings, endpoint, payload=None, timeout=90):
         raise AIError('Check the AI base URL and make sure the server is running and returns JSON.') from None
 
 
-def chat(settings, messages, json_mode=True, timeout=90) -> str:
+def chat(settings, messages, json_mode=True, timeout=90, deadline=None) -> str:
     model = (settings.get('model') or '').strip()
     if not model:
         raise AIError('Choose an AI model in Settings.')
     payload = {'model': model, 'messages': messages}
     if json_mode:
         payload['response_format'] = {'type': 'json_object'}
-    result = _request(settings, 'chat/completions', payload, timeout=timeout)
+    result = _request(settings, 'chat/completions', payload, timeout=timeout, deadline=deadline)
     try:
         content = result['choices'][0]['message']['content']
         if isinstance(content, str) and content.strip():
@@ -164,7 +176,8 @@ def annotate_steps(recipe_name, app_hint, steps, settings, *, recipe_id=None, ca
             content = [_image(step.before, recipe_id), _image(step.after, recipe_id),
                        {'type': 'text', 'text': json.dumps(action, ensure_ascii=False)}]
             reply = chat(settings, [{'role': 'system', 'content': SYSTEM_PROMPT},
-                                    {'role': 'user', 'content': content}], timeout=timeout)
+                                    {'role': 'user', 'content': content}],
+                         timeout=timeout, deadline=deadline)
             if cancel is not None and cancel.is_set():
                 raise Cancelled()
             result = json.loads(reply.removeprefix('```json').strip().removesuffix('```'))

@@ -385,19 +385,6 @@ def cancel_annotation():
         return {'ok': True, 'draft': job['recipe_id']}
 
 
-@app.post('/api/annotate')
-def annotate(body: Target):
-    with lock:
-        idle()
-        r = store.load_recipe(body.recipeId)
-        state.update(mode='annotating', name=r.name)
-    try:
-        return annotate_recipe(r, deadline=time.monotonic() + 30)
-    finally:
-        with lock:
-            state.update(mode='idle')
-
-
 def recording_error():
     with lock:
         if state['mode'] == 'recording' and recorder.error:

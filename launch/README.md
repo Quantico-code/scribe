@@ -53,7 +53,7 @@ Everything Product Hunt needs is in [`product-hunt/`](product-hunt/):
 | `product-hunt/gallery-04-guard.png` | Gallery 4 — screen guard and reliable stop, 1270×760 (in the repo and workspace; upload to Product Hunt) |
 | `product-hunt/og-1200x630.png` | Open Graph / social share card; deployed as https://scribe-b21pjs-preview.freebuff.site/assets/og.png |
 
-The PNG media in `product-hunt/` are stored in this repo. The landing site serves the logo and share card (`/assets/logo-240.png`, `/assets/og.png`), but not the gallery PNGs; upload those from `product-hunt/` to Product Hunt. The local artboard source (`launch/gallery/`) stays in the workspace only.
+The PNG media in `product-hunt/` are stored in this repo. The landing site serves the logo and share card (`/assets/logo-240.png`, `/assets/og.png`), but not the gallery PNGs; upload those from `product-hunt/` to Product Hunt. The artboard source (`launch/gallery/`) is included so you can regenerate the gallery images.
 
 ### Character limits checked
 

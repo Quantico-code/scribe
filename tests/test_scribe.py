@@ -253,6 +253,39 @@ def test_non_local_http_ai_endpoint_is_rejected():
         ai.chat({'baseUrl': 'http://example.com/v1', 'model': 'vision'}, [])
 
 
+def test_ai_deadline_covers_format_retry(monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr(ai, 'monotonic', lambda: clock[0])
+    calls = []
+
+    class FakeResponse:
+        status_code = 400
+        text = 'response_format is not supported'
+        is_success = False
+
+    class FakeClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def post(self, url, json=None, timeout=None):
+            calls.append(timeout)
+            clock[0] += 1.0
+            return FakeResponse()
+
+    monkeypatch.setattr(ai.httpx, 'Client', FakeClient)
+    with pytest.raises(ai.AIError, match='in time'):
+        ai.chat({'baseUrl': 'http://localhost:11434/v1', 'model': 'vision'},
+                [], deadline=100.5)
+    assert len(calls) == 1
+    assert calls[0] <= 0.5
+
+
 def test_stop_is_prompt_and_slow_ai_can_be_cancelled(monkeypatch):
     release = Event()
     started = Event()

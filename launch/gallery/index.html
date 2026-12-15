@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Scribe — Product Hunt gallery artboards</title>
+<link rel="stylesheet" href="/site/public/styles.css">
+<link rel="stylesheet" href="/gallery/gallery.css">
+</head>
+<body class="art">
+<main>
+
+<!-- 1. HERO -->
+<section class="slide slide-hero" data-slide="hero">
+  <div class="g-bg"></div><div class="g-grid"></div>
+  <header class="g-top">
+    <div class="g-brand"><img src="/site/public/assets/logo-240.png" alt="">Scribe</div>
+    <div class="g-chip"><span class="ph-mark">P</span>Launching December 18 on Product Hunt</div>
+  </header>
+  <div class="g-hero">
+    <div class="g-hero-left">
+      <span class="g-eyebrow">LOCAL-FIRST MAC AUTOMATION</span>
+      <h1>Show Scribe once.<br><span class="g-gradient">It runs the rest.</span></h1>
+      <p>Turn a task on your Mac into a reusable recipe. Record your clicks and typing, then replay it with new values.</p>
+      <div class="g-hero-facts">
+        <span><i class="g-check">✓</i> Record clicks, keystrokes, scrolls and typed values</span>
+        <span><i class="g-check">✓</i> Review plain-English steps you can edit</span>
+        <span><i class="g-check">✓</i> Replay with new values. Secrets stay masked.</span>
+      </div>
+      <span class="g-hero-cta">Get Scribe on GitHub <span>→</span></span>
+    </div>
+    <div class="g-hero-right">
+      <div class="app-window">
+        <div class="app-titlebar">
+          <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="app-title"><img src="/site/public/assets/mark.svg" alt="">Scribe <span class="crumb">/</span> <span class="muted">Recipe editor</span></div>
+          <div class="rec-state"><span class="rec-dot"></span> Recording <span class="mono">00:18</span><span class="rec-sep"></span>4 steps <span class="mini-btn">Pause</span></div>
+        </div>
+        <div class="app-body">
+          <aside class="app-side">
+            <div class="side-label">Workspace</div>
+            <div class="side-item active"><span class="side-ic"></span>Recipes</div>
+            <div class="side-item"><span class="side-ic ring"></span>History</div>
+            <div class="side-item"><span class="side-ic gear"></span>Settings</div>
+            <div class="side-local"><span class="local-dot"></span><div><strong>Local storage</strong><small>Saved on this Mac</small></div></div>
+          </aside>
+          <div class="app-main">
+            <div class="recipe-head">
+              <div>
+                <div class="eyebrow-sm">RECIPE EDITOR</div>
+                <h3>Save a receipt</h3>
+                <p>TextEdit <span class="dot-sep">·</span> 6 steps <span class="dot-sep">·</span> 1 variable</p>
+              </div>
+            </div>
+            <div class="var-strip">
+              <div class="var-title"><span class="brace">{ }</span> Variables</div>
+              <div class="var-chip"><b>file_name</b><span class="var-type">text</span></div>
+              <div class="add-var">+ Add variable</div>
+            </div>
+            <div class="steps">
+              <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-thumb thumb-a"><span class="thumb-window"></span><span class="thumb-cursor"></span></div>
+                <div class="step-info"><div class="step-desc">Click the document</div><div class="step-action"><span class="tag click-tag">click</span> 212, 304</div></div>
+                <div class="thumb-state good">Before + after</div>
+              </div>
+              <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-thumb thumb-b"><span class="thumb-lines"></span><span class="thumb-word">beta</span></div>
+                <div class="step-info"><div class="step-desc">Type the file name</div><div class="step-action"><span class="tag type-tag">type</span> <span class="code-chip">{{file_name}}</span></div></div>
+                <div class="thumb-state good">Before + after</div>
+              </div>
+              <div class="step-card selected-step">
+                <div class="step-num">3</div>
+                <div class="step-thumb thumb-c"><span class="thumb-sheet"><span class="sheet-line"></span><span class="sheet-btn">Save</span></span></div>
+                <div class="step-info"><div class="step-desc">Click the Save button</div><div class="step-action"><span class="tag click-tag">click</span> 824, 448</div></div>
+                <div class="thumb-state good">Before + after</div>
+              </div>
+              <div class="step-card fade-step">
+                <div class="step-num">4</div>
+                <div class="step-thumb thumb-d"><span class="thumb-doc"></span></div>
+                <div class="step-info"><div class="step-desc">Close the window</div><div class="step-action"><span class="tag press-tag">press</span> <span class="code-chip">cmd+w</span></div></div>
+                <div class="thumb-state good">Before + after</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="g-float-chip g-chip-pause">
+        <span class="chip-ic pause-ic"><i></i><i></i></span>
+        <div><strong>Paused before secrets</strong><small>No clicks, keys, or screenshots recorded</small></div>
+      </div>
+      <div class="g-float-chip g-chip-stop">
+        <span class="g-chip-keys">F12</span>
+        <div><strong>Stop any run</strong><small>Saved as stopped, not half-done</small></div>
+      </div>
+      <div class="g-hero-replay">
+        <div class="float-top"><span class="float-badge"><span class="rec-dot blue-dot"></span> Running</span><span class="mono muted">Step 3 of 6</span></div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <div class="compare">
+          <div class="compare-card"><span class="compare-tag">Expected</span><div class="compare-art art-expected"><span class="mini-sheet"><i></i><i></i><b>Save</b></span></div></div>
+          <div class="compare-card"><span class="compare-tag warn-tag">Now</span><div class="compare-art art-now"><span class="mini-sheet shifted"><i></i><i></i><b>Save</b></span><span class="diff-line"></span></div></div>
+        </div>
+        <div class="mismatch-title" style="font-size:12px"><span class="warn-icon" style="width:17px;height:17px;font-size:10px">!</span> Screen looks different</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. EDITOR -->
+<section class="slide slide-editor" data-slide="editor">
+  <div class="g-bg"></div><div class="g-grid"></div>
+  <header class="g-top">
+    <div class="g-brand"><img src="/site/public/assets/logo-240.png" alt="">Scribe</div>
+    <div class="g-chip"><span class="ph-mark">P</span>Launching December 18 on Product Hunt</div>
+  </header>
+  <div class="g-editor-wrap">
+    <div class="app-window">
+      <div class="app-titlebar">
+        <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="app-title"><img src="/site/public/assets/mark.svg" alt="">Scribe <span class="crumb">/</span> <span class="muted">Recipe editor</span></div>
+      </div>
+      <div class="app-body">
+        <aside class="app-side">
+          <div class="side-label">Workspace</div>
+          <div class="side-item active"><span class="side-ic"></span>Recipes</div>
+          <div class="side-item"><span class="side-ic ring"></span>History</div>
+          <div class="side-item"><span class="side-ic gear"></span>Settings</div>
+          <div class="side-card">
+            <div class="side-card-title">Shortcuts</div>
+            <div class="side-row"><span>Pause</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd></span></div>
+            <div class="side-row"><span>Stop run</span><span class="keys"><kbd>F12</kbd></span></div>
+          </div>
+          <div class="side-local"><span class="local-dot"></span><div><strong>Local storage</strong><small>Saved on this Mac</small></div></div>
+        </aside>
+        <div class="app-main">
+          <div class="recipe-head">
+            <div>
+              <div class="eyebrow-sm">RECIPE EDITOR</div>
+              <h3>Save a receipt</h3>
+              <p>TextEdit <span class="dot-sep">·</span> 4 steps <span class="dot-sep">·</span> 1 variable</p>
+            </div>
+            <div class="head-btns"><span class="mini-btn">Test run</span><span class="mini-btn primary-mini">Save</span></div>
+          </div>
+          <div class="var-strip">
+            <div class="var-title"><span class="brace">{ }</span> Variables</div>
+            <div class="var-chip"><b>file_name</b><span class="var-type">text</span></div>
+            <div class="add-var">+ Add variable</div>
+          </div>
+          <div class="steps">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-thumb thumb-a"><span class="thumb-window"></span><span class="thumb-cursor"></span></div>
+              <div class="step-info"><div class="step-desc">Click the document <span class="g-ai-tag">✦ AI</span></div><div class="step-action"><span class="tag click-tag">click</span> 212, 304</div></div>
+              <div class="thumb-state good">Before + after</div>
+            </div>
+            <div class="step-card selected-step">
+              <div class="step-num">2</div>
+              <div class="step-thumb thumb-b"><span class="thumb-lines"></span><span class="thumb-word">beta</span></div>
+              <div class="step-info"><div class="step-desc">Type the file name <span class="g-ai-tag">✦ AI</span></div><div class="step-action"><span class="tag type-tag">type</span> <span class="code-chip">{{file_name}}</span></div></div>
+              <div class="thumb-state good">Before + after</div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div class="step-thumb thumb-c"><span class="thumb-sheet"><span class="sheet-line"></span><span class="sheet-btn">Save</span></span></div>
+              <div class="step-info"><div class="step-desc">Click the Save button <span class="g-ai-tag">✦ AI</span></div><div class="step-action"><span class="tag click-tag">click</span> 824, 448</div></div>
+              <div class="thumb-state good">Before + after</div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <div class="step-thumb thumb-d"><span class="thumb-doc"></span></div>
+              <div class="step-info"><div class="step-desc">Close the window <span class="g-ai-tag">✦ AI</span></div><div class="step-action"><span class="tag press-tag">press</span> <span class="code-chip">cmd+w</span></div></div>
+              <div class="thumb-state good">Before + after</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="g-make-chip"><span class="plus">＋</span> Make variable</div>
+    <div class="g-editor-copy">
+      <span class="g-eyebrow">REVIEW &amp; EDIT</span>
+      <h2>Steps you can read, change, and <span class="g-gradient">reuse.</span></h2>
+      <p>No scripts. No brittle macro code. Scribe turns one run-through into a recipe that reads like a checklist.</p>
+      <div class="g-feature-list">
+        <div class="g-feature"><span class="g-feature-ic">✦</span><div><strong>AI-written descriptions</strong><small>Your vision model names each action. Only that step's before + after images go to your endpoint.</small></div></div>
+        <div class="g-feature"><span class="g-feature-ic">{ }</span><div><strong>Turn any value into a variable</strong><small>Replace the file name, amount, or email with <code>{{file_name}}</code> at replay time.</small></div></div>
+        <div class="g-feature"><span class="g-feature-ic">✎</span><div><strong>Edit everything, even without AI</strong><small>Rename steps, reorder, delete, insert waits, and adjust tolerance. Fallback descriptions are saved.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PRIVACY -->
+<section class="slide slide-privacy" data-slide="privacy">
+  <div class="g-bg"></div><div class="g-grid"></div>
+  <header class="g-top">
+    <div class="g-brand"><img src="/site/public/assets/logo-240.png" alt="">Scribe</div>
+    <div class="g-chip"><span class="ph-mark">P</span>Launching December 18 on Product Hunt</div>
+  </header>
+  <div class="g-privacy-wrap">
+    <div class="g-privacy-left">
+      <span class="g-eyebrow">PRIVACY BY DESIGN</span>
+      <h2>Your screen is yours.<br><span class="g-gradient">Scribe treats it that way.</span></h2>
+      <p>Local-first is not a setting you have to find. It is how Scribe is built.</p>
+      <div class="g-privacy-list">
+        <div class="g-privacy-item"><span class="g-pnum">1</span><div><strong>Screenshots and recipes are stored on your Mac.</strong><span>Saved locally under <code>~/Library/Application Support/Scribe/</code>. No Scribe account. No sync.</span></div></div>
+        <div class="g-privacy-item"><span class="g-pnum">2</span><div><strong>Only one step goes to your AI.</strong><span>Just that step's before and after images and raw action, sent only to the base URL in Settings.</span></div></div>
+        <div class="g-privacy-item"><span class="g-pnum">3</span><div><strong>Pause really stops recording.</strong><span>Input listeners close and no screenshots are captured while paused. Switching to the Scribe tab pauses it.</span></div></div>
+        <div class="g-privacy-item"><span class="g-pnum">4</span><div><strong>Secrets are masked where it counts.</strong><span>Password fields, kept in memory, shown as <code>***</code> in run history. Never written into the recipe.</span></div></div>
+      </div>
+    </div>
+    <div class="g-privacy-right">
+      <div class="privacy-card">
+        <div class="pc-head"><span class="pc-lock"></span><strong>Your Mac</strong><span class="pc-status">Private by default</span></div>
+        <div class="pc-node local-node"><div class="pc-node-ic">▣</div><div><strong>Scribe data folder</strong><small>recipes · screenshots · runs · settings</small></div><span class="pc-check">✓</span></div>
+        <div class="pc-connector"><span>only when you stop &amp; annotate</span></div>
+        <div class="pc-node ai-node"><div class="pc-node-ic">✦</div><div><strong>Your chosen AI endpoint</strong><small>one step: before + after + action</small></div><span class="pc-check ai-check">→</span></div>
+        <div class="pc-divider"></div>
+        <div class="pc-flow">
+          <div class="flow-col"><strong>Sent to AI</strong><span>Before image</span><span>After image</span><span>Raw action</span></div>
+          <div class="flow-col not-col"><strong>Never sent</strong><span>Run history</span><span>Other steps</span><span>API keys</span><span>Paused moments</span></div>
+        </div>
+        <div class="pc-foot"><span class="local-dot"></span>Using local Ollama? Step images never leave your Mac.</div>
+      </div>
+    </div>
+  </div>
+  <div class="g-privacy-strip"><span><i class="g-dot"></i> Local files by default</span><span><i class="g-dot"></i> No account</span><span><i class="g-dot"></i> No background service</span><span><i class="g-dot"></i> No autostart</span></div>
+</section>
+
+<!-- 4. GUARD -->
+<section class="slide slide-guard" data-slide="guard">
+  <div class="g-bg"></div><div class="g-grid"></div>
+  <header class="g-top">
+    <div class="g-brand"><img src="/site/public/assets/logo-240.png" alt="">Scribe</div>
+    <div class="g-chip"><span class="ph-mark">P</span>Launching December 18 on Product Hunt</div>
+  </header>
+  <div class="g-guard-wrap">
+    <div class="g-guard-left">
+      <span class="g-eyebrow">SCREEN GUARD</span>
+      <h2>If the screen changes, Scribe <span class="g-gradient">stops and asks.</span></h2>
+      <p>Before every step, Scribe compares a quick screen fingerprint with the recorded one. If the screen moved, a dialog appeared, or a page looks different, the run pauses before anything is clicked.</p>
+      <p style="margin-top:12px">You see both screens side by side and decide what happens next.</p>
+      <div class="g-guard-btns"><span class="fbtn primary-f">Continue</span><span class="fbtn">Skip</span><span class="fbtn stop-f">Stop</span></div>
+      <div class="g-keys-row"><span><kbd>F12</kbd> or <kbd>⇧</kbd><kbd>⌘</kbd><kbd>.</kbd> stops any run instantly. Saved as <code>stopped</code>, never half-done.</span></div>
+    </div>
+    <div class="g-guard-panel">
+      <div class="float-top"><span class="float-badge"><span class="rec-dot blue-dot"></span> Running</span><span class="mono muted">Step 3 of 6</span></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="float-recipe">Save a receipt</div>
+      <div class="compare">
+        <div class="compare-card"><span class="compare-tag">Expected</span><div class="compare-art art-expected"><span class="mini-sheet"><i></i><i></i><b>Save</b></span></div></div>
+        <div class="compare-card"><span class="compare-tag warn-tag">Now</span><div class="compare-art art-now"><span class="mini-sheet shifted"><i></i><i></i><b>Save</b></span><span class="diff-line"></span></div></div>
+      </div>
+      <div class="mismatch-title"><span class="warn-icon">!</span> Screen looks different</div>
+      <p class="float-note">Pause here. Compare both screens before Scribe acts.</p>
+      <div class="float-btns"><span class="fbtn primary-f">Continue</span><span class="fbtn">Skip</span><span class="fbtn stop-f">Stop</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OG -->
+<section class="slide slide-og" data-slide="og">
+  <div class="g-bg"></div><div class="g-grid"></div>
+  <div class="og-glow"></div>
+  <div class="og-wrap">
+    <div class="og-brand"><img src="/site/public/assets/logo-240.png" alt="">Scribe</div>
+    <h1>Show Scribe once.<br><span class="g-gradient">It runs the rest.</span></h1>
+    <p>Record a Mac task once. Review plain-English steps. Replay it with new values.</p>
+    <div class="og-foot"><span>Local-first</span><span>Your own AI</span><span>Launching Dec 18 on Product Hunt</span></div>
+  </div>
+  <div class="og-orbit">
+    <div class="og-dot">✦</div>
+    <div class="oc-title">RECIPE EDITOR</div>
+    <h3>Save a receipt</h3>
+    <small>6 steps · 1 variable · TextEdit</small>
+    <div class="og-step"><i></i><div><b>Click the document</b><small>click · 212, 304</small></div></div>
+    <div class="og-step"><i></i><div><b>Type the file name</b><small>type · {{file_name}}</small></div></div>
+    <div class="og-step"><i></i><div><b>Click the Save button</b><small>click · 824, 448</small></div></div>
+    <div class="og-step"><i></i><div><b>Close the window</b><small>press · cmd+w</small></div></div>
+  </div>
+</section>
+
+</main>
+<script>
+  const key = new URLSearchParams(location.search).get('slide') || 'hero';
+  document.querySelectorAll('.slide').forEach(el => el.classList.toggle('active', el.dataset.slide === key));
+</script>
+</body>
+</html>
