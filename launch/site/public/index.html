@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scribe — Show it once. It runs the rest.</title>
+<meta name="description" content="Scribe turns a task on your Mac into a reusable recipe. Record once, get plain-English steps, then replay with new values. Local-first. No account.">
+<meta name="theme-color" content="#0c0f16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scribe — Record a Mac task once. Replay it with new values.">
+<meta property="og:description" content="Your clicks and typing become a clear, editable recipe. Screenshots stay on your Mac. Launching on Product Hunt, December 18.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scribe — Show it once. It runs the rest.">
+<meta name="twitter:description" content="Record a task on your Mac. Review the recipe. Replay it with new values. Local-first and private by design.">
+<meta name="twitter:image" content="/assets/og.png">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scribe","operatingSystem":"macOS","applicationCategory":"ProductivityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Record a Mac task once, get an editable AI-described recipe, and replay it with new values. Local-first screenshots and recipes."}
+</script>
+<script defer src="/launch.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Scribe home"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>Scribe</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#inside">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="button small ghost" data-gh href="https://github.com/Quantico-code/scribe" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.8-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.5 18.3 4.8 18.3 4.8c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.9c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-glow glow-one" aria-hidden="true"></div>
+  <div class="hero-glow glow-two" aria-hidden="true"></div>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="container hero-copy">
+    <a class="launch-pill" data-ph-link href="#launch">
+      <span class="ph-mark" aria-hidden="true">P</span>
+      <span>Launching on Product Hunt</span>
+      <span class="pill-sep" aria-hidden="true"></span>
+      <span>December 18, 2026</span>
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1>Show Scribe once.<br><span class="grad">It runs the rest.</span></h1>
+    <p class="lede">Turn a task on your Mac into a reusable recipe. Record your clicks and typing, review plain-English steps, then replay it with new values.</p>
+    <div class="hero-ctas">
+      <a class="button primary large" data-gh href="https://github.com/Quantico-code/scribe" target="_blank" rel="noopener">
+        Get Scribe on GitHub
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="button ghost large" href="#how">
+        <span class="play-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M3 1.8 10 6l-7 4.2z" fill="currentColor"/></svg></span>
+        See how it works
+      </a>
+    </div>
+    <ul class="hero-proof" aria-label="Product highlights">
+      <li><span class="tick" aria-hidden="true">✓</span> Local-first storage</li>
+      <li><span class="tick" aria-hidden="true">✓</span> Local AI, or bring your own key</li>
+      <li><span class="tick" aria-hidden="true">✓</span> No account. No background service.</li>
+    </ul>
+    <div class="hero-countdown" aria-label="Countdown to Product Hunt launch">
+      <span class="hc-label"><span class="live-dot"></span><span id="hc-label-text">Launching on Product Hunt in</span></span>
+      <div class="hc-units"><span><b id="cd-days">--</b>d</span><span class="hc-colon">:</span><span><b id="cd-hours">--</b>h</span><span class="hc-colon">:</span><span><b id="cd-mins">--</b>m</span><span class="hc-colon">:</span><span><b id="cd-secs">--</b>s</span></div>
+    </div>
+  </div>
+
+  <div class="container showcase" aria-label="Scribe product preview">
+    <div class="showcase-halo" aria-hidden="true"></div>
+    <div class="app-window">
+      <div class="app-titlebar">
+        <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="app-title"><img src="/assets/mark.svg" width="20" height="20" alt="">Scribe <span class="crumb">/</span> <span class="muted">Recipe editor</span></div>
+        <div class="rec-state"><span class="rec-dot"></span> Recording <span class="mono">00:18</span><span class="rec-sep"></span>4 steps <span class="mini-btn">Pause</span></div>
+      </div>
+      <div class="app-body">
+        <aside class="app-side" aria-hidden="true">
+          <div class="side-label">Workspace</div>
+          <div class="side-item active"><span class="side-ic"></span>Recipes</div>
+          <div class="side-item"><span class="side-ic ring"></span>History</div>
+          <div class="side-item"><span class="side-ic gear"></span>Settings</div>
+          <div class="side-card">
+            <div class="side-card-title">Shortcuts</div>
+            <div class="side-row"><span>Pause</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd></span></div>
+            <div class="side-row"><span>Stop run</span><span class="keys"><kbd>F12</kbd></span></div>
+          </div>
+          <div class="side-local"><span class="local-dot"></span><div><strong>Local only</strong><small>Screenshots stay on this Mac</small></div></div>
+        </aside>
+        <div class="app-main">
+          <div class="recipe-head">
+            <div>
+              <div class="eyebrow-sm">RECIPE EDITOR</div>
+              <h3>Save a receipt</h3>
+              <p>TextEdit <span class="dot-sep">·</span> 6 steps <span class="dot-sep">·</span> 1 variable</p>
+            </div>
+            <div class="head-btns"><span class="mini-btn">Test run</span><span class="mini-btn primary-mini">Save</span></div>
+          </div>
+          <div class="var-strip">
+            <div class="var-title"><span class="brace">{ }</span> Variables</div>
+            <div class="var-chip"><b>file_name</b><span class="var-type">text</span></div>
+            <div class="add-var">+ Add variable</div>
+          </div>
+          <div class="steps">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-thumb thumb-a"><span class="thumb-window"></span><span class="thumb-cursor"></span></div>
+              <div class="step-info"><div class="step-desc">Click the document</div><div class="step-action"><span class="tag click-tag">click</span> 212, 304</div></div>
+              <div class="thumb-state good">Before + after</div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-thumb thumb-b"><span class="thumb-lines"></span><span class="thumb-word">beta</span></div>
+              <div class="step-info"><div class="step-desc">Type the file name</div><div class="step-action"><span class="tag type-tag">type</span> <span class="code-chip">{{file_name}}</span></div></div>
+              <div class="thumb-state good">Before + after</div>
+            </div>
+            <div class="step-card selected-step">
+              <div class="step-num">3</div>
+              <div class="step-thumb thumb-c"><span class="thumb-sheet"><span class="sheet-line"></span><span class="sheet-btn">Save</span></span></div>
+              <div class="step-info"><div class="step-desc">Click the Save button</div><div class="step-action"><span class="tag click-tag">click</span> 824, 448</div></div>
+              <div class="thumb-state good">Before + after</div>
+            </div>
+            <div class="step-card fade-step">
+              <div class="step-num">4</div>
+              <div class="step-thumb thumb-d"><span class="thumb-doc"></span></div>
+              <div class="step-info"><div class="step-desc">Close the window</div><div class="step-action"><span class="tag press-tag">press</span> <span class="code-chip">cmd+w</span></div></div>
+              <div class="thumb-state good">Before + after</div>
+            </div>
+          </div>
+        </div>
+        <aside class="replay-float" aria-hidden="true">
+          <div class="float-top"><span class="float-badge"><span class="rec-dot blue-dot"></span> Running</span><span class="mono muted">Step 3 of 6</span></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="float-recipe">Save a receipt</div>
+          <div class="compare">
+            <div class="compare-card">
+              <span class="compare-tag">Expected</span>
+              <div class="compare-art art-expected"><span class="mini-sheet"><i></i><i></i><b>Save</b></span></div>
+            </div>
+            <div class="compare-card">
+              <span class="compare-tag warn-tag">Now</span>
+              <div class="compare-art art-now"><span class="mini-sheet shifted"><i></i><i></i><b>Save</b></span><span class="diff-line"></span></div>
+            </div>
+          </div>
+          <div class="mismatch-title"><span class="warn-icon">!</span> Screen looks different</div>
+          <p class="float-note">Pause here. Compare both screens before Scribe acts.</p>
+          <div class="float-btns"><span class="fbtn primary-f">Continue</span><span class="fbtn">Skip</span><span class="fbtn stop-f">Stop</span></div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="float-chip chip-pause" aria-hidden="true">
+      <span class="chip-ic pause-ic"><i></i><i></i></span>
+      <div><strong>Paused before secrets</strong><small>No clicks, keys, or screenshots recorded</small></div>
+    </div>
+    <div class="float-chip chip-ai" aria-hidden="true">
+      <span class="chip-ic ai-ic">✦</span>
+      <div><strong>Plain-English steps</strong><small>Written by your chosen vision model</small></div>
+    </div>
+    <div class="float-chip chip-stop" aria-hidden="true">
+      <span class="chip-kbd">F12</span>
+      <div><strong>Stop any run</strong><small>Saved as stopped, not half-done</small></div>
+    </div>
+  </div>
+  <div class="container hero-caption">
+    <span>Illustrative product preview</span>
+    <span class="caption-dot"></span>
+    <span>Native macOS dashboard at <code>127.0.0.1:8765</code></span>
+  </div>
+</section>
+
+<section class="signal-strip" aria-label="What Scribe replaces">
+  <div class="container signal-inner">
+    <span class="signal-label">Built for the tasks you do again and again</span>
+    <div class="signal-chips">
+      <span>Renaming files</span><span>Filling forms</span><span>Sorting photos</span><span>Copying between apps</span><span>Weekly admin</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2>Record once. Review. <span class="grad-soft">Replay.</span></h2>
+      <p class="section-sub">No scripts to write. No brittle macros to debug. Scribe turns one real run-through into a recipe you can read and change.</p>
+    </div>
+    <div class="how-grid">
+      <article class="how-card">
+        <div class="how-art record-art" aria-hidden="true">
+          <div class="how-window">
+            <div class="how-win-bar"><i></i><i></i><i></i><span>TextEdit</span></div>
+            <div class="how-doc"><span class="doc-title">Quarterly notes</span><span class="doc-line w70"></span><span class="doc-line w50"></span><span class="doc-typed">beta<span class="caret"></span></span></div>
+          </div>
+          <div class="how-rec"><span class="rec-dot"></span><span class="mono">00:18</span><span class="how-rec-count">4 steps</span></div>
+          <div class="how-float-key"><kbd>F9</kbd><span>start / stop</span></div>
+        </div>
+        <div class="how-step">01 <span>·</span> Record</div>
+        <h3>Do the task once. Normally.</h3>
+        <p>Press F9 or select Record a new task. Scribe hides the dashboard and keeps each click, scroll, key press, and typed value with a before and after screenshot.</p>
+      </article>
+      <article class="how-card">
+        <div class="how-art review-art" aria-hidden="true">
+          <div class="review-top"><span class="ai-spark">✦</span><div><strong>Writing step descriptions…</strong><small>Only each step's images + action go to your AI</small></div></div>
+          <div class="review-row"><span class="rev-thumb green-thumb"></span><div><strong>Click the New Folder button</strong><small>click · 412, 208</small></div></div>
+          <div class="review-row"><span class="rev-thumb blue-thumb"></span><div><strong>Type the file name</strong><small>type · <span class="code-chip">{{file_name}}</span></small></div></div>
+          <div class="review-row muted-row"><span class="rev-thumb purple-thumb"></span><div><strong>Press cmd+s</strong><small>press · cmd+s</small></div></div>
+        </div>
+        <div class="how-step">02 <span>·</span> Review</div>
+        <h3>Get steps you can actually edit.</h3>
+        <p>Your vision model writes a short description for each step. Change the wording, reorder or delete steps, add waits, and turn values that change into variables. No AI? Editable fallback descriptions are saved.</p>
+      </article>
+      <article class="how-card">
+        <div class="how-art replay-art" aria-hidden="true">
+          <div class="replay-head"><div><strong>Save a receipt</strong><small>Step 3 of 6</small></div><span class="run-pill"><span class="rec-dot blue-dot"></span>Running</span></div>
+          <div class="progress-track"><div class="progress-fill two-thirds"></div></div>
+          <div class="replay-form">
+            <label>File name</label>
+            <div class="fake-input"><span>receipt-042.txt</span><span class="input-caret"></span></div>
+            <div class="fake-slider"><span>Tolerance</span><div class="slider-track"><i></i></div><span class="mono">12</span></div>
+          </div>
+          <div class="replay-foot"><span class="ok-dot"></span>New value typed. Secret values stay masked as <code>***</code>.</div>
+        </div>
+        <div class="how-step">03 <span>·</span> Replay</div>
+        <h3>Run it again with new values.</h3>
+        <p>Start the recipe with one click. Scribe checks that the screen matches, highlights each click, and types your new values. If a screen changed, it pauses and shows both thumbnails before it touches anything.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section inside" id="inside">
+  <div class="container">
+    <div class="section-head left-head">
+      <span class="eyebrow">INSIDE SCRIBE</span>
+      <h2>Small app. <span class="grad-soft">Serious guardrails.</span></h2>
+      <p class="section-sub">The details that make letting software repeat your clicks feel calm.</p>
+    </div>
+    <div class="bento">
+      <article class="bento-card bento-guard">
+        <div class="bento-copy">
+          <span class="bento-tag"><i class="warn-dot"></i> Screen guard</span>
+          <h3>If the screen changes, Scribe stops and asks.</h3>
+          <p>Before every step, Scribe compares a quick screen fingerprint with the recorded one. A changed screen brings the dashboard forward with both images side by side.</p>
+          <div class="guard-actions"><span class="fbtn primary-f">Continue</span><span class="fbtn">Skip</span><span class="fbtn stop-f">Stop</span></div>
+        </div>
+        <div class="guard-visual" aria-hidden="true">
+          <div class="gv-card gv-expected">
+            <span class="gv-label">Expected</span>
+            <div class="gv-screen gv-a"><span class="gv-window"><i></i><i></i><i></i><b>Save</b></span></div>
+          </div>
+          <div class="gv-arrow">→</div>
+          <div class="gv-card gv-now">
+            <span class="gv-label warn-label">Now</span>
+            <div class="gv-screen gv-b"><span class="gv-window gv-shift"><i></i><i></i><i></i><b>Save</b></span></div>
+          </div>
+          <div class="gv-badge"><b>!</b> Different screen detected</div>
+        </div>
+      </article>
+      <article class="bento-card bento-pause">
+        <span class="bento-tag"><i class="rec-dot"></i> Pause is real</span>
+        <h3>One shortcut. Listening stops.</h3>
+        <p>Scribe closes its input listeners and stops taking screenshots while paused. Bringing the dashboard back to the front pauses it for you.</p>
+        <div class="pause-demo" aria-hidden="true">
+          <div class="pause-state"><span class="pause-ring"><i></i><i></i></span><div><strong>Paused</strong><small>0 inputs recorded</small></div></div>
+          <div class="pause-keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd></div>
+        </div>
+      </article>
+      <article class="bento-card bento-ai">
+        <span class="bento-tag"><i class="ai-dot">✦</i> Your AI, your rules</span>
+        <h3>Local Ollama. LM Studio. Or your own key.</h3>
+        <p>Each step goes to the endpoint you pick in Settings, one small request at a time. No AI reachable? Scribe still saves the recipe with simple descriptions.</p>
+        <div class="provider-row" aria-hidden="true">
+          <span class="provider-pill active">Ollama local</span>
+          <span class="provider-pill">LM Studio</span>
+          <span class="provider-pill">OpenAI-compatible</span>
+          <span class="provider-pill">BYOK</span>
+        </div>
+      </article>
+      <article class="bento-card bento-secret">
+        <div class="bento-copy">
+          <span class="bento-tag"><i class="secret-dot"></i> Variables</span>
+          <h3>Type <code>{{file_name}}</code>. Run with any file name.</h3>
+          <p>Select Make variable on a typed value. Enter a new value when you run. Mark it secret and it uses a password field, stays in memory, and appears as <code>***</code> in run history.</p>
+        </div>
+        <div class="secret-visual" aria-hidden="true">
+          <div class="sv-row"><span class="sv-label">Example</span><div class="sv-input"><span>{{file_name}}</span></div></div>
+          <div class="sv-row"><span class="sv-label">New value</span><div class="sv-input focus-input"><span>invoice-042.txt</span><i></i></div></div>
+          <div class="sv-row"><span class="sv-label">Secret</span><div class="sv-input secret-input">•••••••••• <span class="sv-lock">kept in memory</span></div></div>
+          <div class="sv-saved"><span class="ok-dot"></span>Run saved as <code>success</code></div>
+        </div>
+      </article>
+      <article class="bento-card bento-local">
+        <span class="bento-tag"><i class="local-dot"></i> Local by default</span>
+        <h3>Your data stays in one folder.</h3>
+        <p>Recipes, screenshots, settings, and history live under your user folder. No account. No sync. No autostart. No hidden service.</p>
+        <div class="path-card" aria-label="Local data folder path">
+          <div class="path-top"><span class="folder-ic"></span><span>Application Support</span><span class="path-right">Scribe/</span></div>
+          <div class="path-tree">
+            <div><span class="tree-ic folder"></span><b>recipes/</b><small>plain JSON recipes</small></div>
+            <div><span class="tree-ic folder"></span><b>shots/</b><small>before &amp; after JPEGs</small></div>
+            <div><span class="tree-ic folder"></span><b>runs/</b><small>last 50 runs</small></div>
+            <div><span class="tree-ic file"></span><b>settings.json</b><small>mode 0600</small></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section privacy" id="privacy">
+  <div class="container privacy-wrap">
+    <div class="privacy-copy">
+      <span class="eyebrow">PRIVACY BY DESIGN</span>
+      <h2>Your screen is yours. <span class="grad-soft">Scribe treats it that way.</span></h2>
+      <p class="section-sub">Local-first is not a setting you have to find. It is how Scribe is built.</p>
+      <div class="privacy-list">
+        <div class="privacy-item"><span class="p-ic">1</span><div><h3>Screenshots and recipes stay on your Mac.</h3><p>Saved as local files in <code>~/Library/Application Support/Scribe/</code>. Nothing is uploaded to a Scribe account, because there is no Scribe account.</p></div></div>
+        <div class="privacy-item"><span class="p-ic">2</span><div><h3>Only one step goes to your AI.</h3><p>Just the before and after images and raw action for that step, sent only to the base URL in Settings. Proxies and redirects are off for those requests.</p></div></div>
+        <div class="privacy-item"><span class="p-ic">3</span><div><h3>Pause really stops recording.</h3><p>No clicks, keys, or screenshots are captured while paused. Switch back to the Scribe tab mid-recording and it pauses itself.</p></div></div>
+        <div class="privacy-item"><span class="p-ic">4</span><div><h3>Secrets are masked where it counts.</h3><p>Secret variables use password fields and show as <code>***</code> in run records. They are never written into the recipe or logs. Pause before typing a real password so it never enters a screenshot.</p></div></div>
+      </div>
+    </div>
+    <div class="privacy-card" aria-label="Data flow">
+      <div class="pc-head"><span class="pc-lock"></span><strong>Your Mac</strong><span class="pc-status">Private by default</span></div>
+      <div class="pc-node local-node"><div class="pc-node-ic">▣</div><div><strong>Scribe data folder</strong><small>recipes · screenshots · runs · settings</small></div><span class="pc-check">✓</span></div>
+      <div class="pc-connector"><span>only when you stop &amp; annotate</span></div>
+      <div class="pc-node ai-node"><div class="pc-node-ic">✦</div><div><strong>Your chosen AI endpoint</strong><small>one step: before + after + action</small></div><span class="pc-check ai-check">→</span></div>
+      <div class="pc-divider"></div>
+      <div class="pc-flow">
+        <div class="flow-col"><strong>Sent to AI</strong><span>Before image</span><span>After image</span><span>Raw action</span></div>
+        <div class="flow-col not-col"><strong>Never sent</strong><span>Run history</span><span>Other steps</span><span>API keys</span><span>Paused moments</span></div>
+      </div>
+      <div class="pc-foot"><span class="local-dot"></span>Using local Ollama? Step images never leave your Mac.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="container faq-wrap">
+    <div class="section-head left-head">
+      <span class="eyebrow">QUESTIONS</span>
+      <h2>The short answers.</h2>
+    </div>
+    <div class="faq-list">
+      <details open><summary>Do I need an account or a subscription?<span class="plus"></span></summary><p>No. Scribe runs on your Mac from the terminal and stores everything locally. There is nothing to sign up for.</p></details>
+      <details><summary>Which AI providers work?<span class="plus"></span></summary><p>Local Ollama (use a vision model such as qwen2.5vl or llava), local LM Studio, any OpenAI-compatible server, or a cloud OpenAI-compatible endpoint with your own API key. If no AI works, Scribe saves the recipe with editable fallback descriptions such as "Click at 412, 208".</p></details>
+      <details><summary>What if there is no AI running?<span class="plus"></span></summary><p>The recipe is still saved. Every step gets a simple description and you can rename it yourself. Connection tests and model lists use the same base URL you choose.</p></details>
+      <details><summary>What happens when the screen looks different?<span class="plus"></span></summary><p>Before each step, Scribe compares the current screen with the recorded one. If they differ by more than your tolerance, the run pauses, the dashboard comes forward, and you choose Continue, Skip, or Stop. With no answer, it stops after two minutes.</p></details>
+      <details><summary>How do I pause or stop?<span class="plus"></span></summary><p>Pause or resume recording with Shift+Command+P or the Pause button. Stop recording with F9. Stop a replay with F12 or Shift+Command+. Stopped runs are saved with status <code>stopped</code>.</p></details>
+      <details><summary>Does Scribe run in the background?<span class="plus"></span></summary><p>No. It starts when you run <code>python app.py</code>, records only when you tell it to, and opens no hidden service. There is no autostart and no auto-run on login.</p></details>
+      <details><summary>What do I need to run it?<span class="plus"></span></summary><p>A Mac with Python 3.11 or newer, plus Accessibility and Screen Recording permission for Terminal or Python. Scribe works on the main display. It is built for macOS and is not a Windows app.</p></details>
+      <details><summary>Can I delete everything?<span class="plus"></span></summary><p>Yes. Quit Scribe and delete <code>~/Library/Application Support/Scribe/</code> (or your <code>SCRIBE_HOME</code> folder). Delete one recipe from the dashboard to remove it and its screenshots. Past run records stay in History.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="launch" id="launch">
+  <div class="container">
+    <div class="launch-card">
+      <div class="launch-glow" aria-hidden="true"></div>
+      <div class="launch-copy">
+        <span class="launch-badge"><span class="ph-mark small-ph" aria-hidden="true">P</span> Product Hunt launch · December 18, 2026</span>
+        <h2>Stop doing the same clicks twice.</h2>
+        <p>Try Scribe today from GitHub. On launch day, join us on Product Hunt to see what people build with it.</p>
+        <div class="launch-btns">
+          <a class="button primary large" data-gh href="https://github.com/Quantico-code/scribe" target="_blank" rel="noopener">Get Scribe on GitHub
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="button ghost large" id="ph-cta" data-ph-link href="#launch" hidden>View Scribe on Product Hunt</a>
+        </div>
+        <p class="launch-fine">Free to run. Your data stays local. Bring your own AI or none at all.</p>
+      </div>
+      <div class="launch-count" aria-label="Countdown to launch">
+        <div class="lc-label">Scribe goes live on Product Hunt in</div>
+        <div class="lc-units">
+          <div><strong id="lc-days">--</strong><span>days</span></div>
+          <div><strong id="lc-hours">--</strong><span>hours</span></div>
+          <div><strong id="lc-mins">--</strong><span>min</span></div>
+          <div><strong id="lc-secs">--</strong><span>sec</span></div>
+        </div>
+        <div class="lc-when"><span class="live-dot"></span><span id="lc-status">December 18 · 12:01 AM Pacific</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand"><img src="/assets/mark.svg" width="26" height="26" alt=""><strong>Scribe</strong><span>Record once. Replay with new values.</span></div>
+    <div class="footer-links">
+      <a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a data-gh href="https://github.com/Quantico-code/scribe" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-fine">Made for Mac. Local-first. No account, no sync, no background service.</div>
+  </div>
+</footer>
+</body>
+</html>
