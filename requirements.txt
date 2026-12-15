@@ -1,0 +1,8 @@
+fastapi>=0.115
+uvicorn
+pynput
+mss
+pillow
+pyautogui
+httpx
+pytest
